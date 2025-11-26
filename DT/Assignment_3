@@ -1,0 +1,77 @@
+
+//Q1
+
+db.Employee.find({ "Designation":{$in:["Manager","Floor Supervisor"]} }).pretty()
+
+//Q2
+
+db.Employee.find({
+... "Last Name":/Gupta$/
+... }).toArray()
+
+//Q3
+
+db.Employee.find({ "Salary":{$gt:50000}}, {"First Name":1, "Last Name":1, "Salary":1, "_id":0} ).toArray();
+
+//Q4
+
+db.Employee.find({}).sort({"Designation":-1}).toArray();
+
+//Q5
+
+db.Employee.count()
+
+//Q6
+
+db.Transaction.aggregate([ { $group:{ _id:null, totalAmountPaid:{$sum:"$Payment.Total amount paid"} } } ]);
+
+//Q7
+
+db.Transaction.aggregate([ { $group:{ _id:"$Payment.Type of Payment", totalAmountPaid:{$sum:"$Payment.Total amount paid"} } } ]);
+
+//Q8
+
+db.Transaction.find({}).sort({"Transaction Date":-1}).limit(1).projection({"Transaction Id":1, "_id":0});
+
+//Q9
+
+db.Transaction.aggregate([ 
+{ 
+$match:{"Payment.Total amount paid":{$gt:500}} 
+}, 
+{ 
+$lookup:{ from:"Employee", 
+localField:"Name", 
+foreignField:"First Name", 
+as:"employee_info" } 
+}, 
+$unwind:"$employee_info" }, 
+{ 
+$group:{ _id:"$employee_info.Designation" } 
+} 
+]);
+
+
+//Q10
+
+db.Transaction.mapReduce(
+ 
+  function() {
+    var itemId = this["Transaction Details"]["Item Id"];
+    var quantity = this["Transaction Details"]["Quantity"];
+    if (itemId === "I001") {
+      emit(itemId, quantity);
+    }
+  },
+ 
+  function(key, values) {
+    return Array.sum(values);
+  },
+  {
+    out: "item_totals",  
+    query: { "Transaction Details.Item Id": "I001" }  
+  }
+);
+
+db.item_totals.find();
+

@@ -1,0 +1,389 @@
+use Company;
+-----------------------------------------------------------------------
+1. Insert at least 5 documents in ‘Employee’ collection.
+-----------------------------------------------------------------------
+db.Employee.insertMany([
+  {
+    "Employee ID": 101,
+    "First Name": "Rajesh",
+    "Last Name": "Sharma",
+    "Email": "rajesh.sharma@example.com",
+    "Phone No": "+91-9820464888",
+    "Address": {
+      "House No": "12A",
+      "Street": "MG Road",
+      "City": "Delhi",
+      "State": "Delhi",
+      "Country": "India",
+      "Pin-code": "110001"
+    },
+    "Salary": 75000,
+    "Designation": "Software Engineer",
+    "Experience": 5,
+    "Date of Joining": new Date("2018-06-15"),
+    "Birthdate": new Date("1990-03-25")
+  },
+  {
+    "Employee ID": 102,
+    "First Name": "Anita",
+    "Last Name": "Verma",
+    "Email": "anita.verma@example.com",
+    "Phone No": "+91-9820464889",
+    "Address": {
+      "House No": "45",
+      "Street": "Nehru Place",
+      "City": "Delhi",
+      "State": "Delhi",
+      "Country": "India",
+      "Pin-code": "110019"
+    },
+    "Salary": 82000,
+    "Designation": "HR Manager",
+    "Experience": 8,
+    "Date of Joining": new Date("2016-11-01"),
+    "Birthdate": new Date("1985-09-10")
+  },
+  {
+    "Employee ID": 103,
+    "First Name": "Suresh",
+    "Last Name": "Kumar",
+    "Email": "suresh.kumar@example.com",
+    "Phone No": "+91-9820464890",
+    "Address": {
+      "House No": "78",
+      "Street": "Raja Garden",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400067"
+    },
+    "Salary": 68000,
+    "Designation": "Accountant",
+    "Experience": 4,
+    "Date of Joining": new Date("2019-03-22"),
+    "Birthdate": new Date("1988-11-15")
+  },
+  {
+    "Employee ID": 104,
+    "First Name": "Priya",
+    "Last Name": "Singh",
+    "Email": "priya.singh@example.com",
+    "Phone No": "+91-9820464891",
+    "Address": {
+      "House No": "22",
+      "Street": "Vasant Kunj",
+      "City": "Delhi",
+      "State": "Delhi",
+      "Country": "India",
+      "Pin-code": "110070"
+    },
+    "Salary": 90000,
+    "Designation": "Marketing Manager",
+    "Experience": 6,
+    "Date of Joining": new Date("2017-07-05"),
+    "Birthdate": new Date("1986-06-20")
+  },
+  {
+    "Employee ID": 105,
+    "First Name": "Ravi",
+    "Last Name": "Mehta",
+    "Email": "ravi.mehta@example.com",
+    "Phone No": "+91-9820464892",
+    "Address": {
+      "House No": "56",
+      "Street": "Koramangala",
+      "City": "Bangalore",
+      "State": "Karnataka",
+      "Country": "India",
+      "Pin-code": "560034"
+    },
+    "Salary": 77000,
+    "Designation": "Product Manager",
+    "Experience": 7,
+    "Date of Joining": new Date("2015-05-18"),
+    "Birthdate": new Date("1984-02-14")
+  }
+]);
+-----------------------------------------------------------------------
+
+2. Insert multiple documents (at least 10) into the ‘Transaction’
+collection by passing an array of documents to the
+db.collection.insert () method.
+-----------------------------------------------------------------------
+use Company;  // Switch to the 'Company' database
+
+db.Transaction.insertMany([
+  {
+    "Transaction Id": 1001,
+    "Transaction Date": new Date("2024-08-01"),
+    "Name": "Rajesh",
+    "Transaction Details": {
+      "Item Id": "I001",
+      "Item Name": "Laptop",
+      "Quantity": 1,
+      "Price": 50000
+    },
+    "Payment": {
+      "Type of Payment": "Credit",
+      "Total amount paid": 50000,
+      "Payment Successful": true
+    },
+    "Remark": "Urgent purchase"
+  },
+  {
+    "Transaction Id": 1002,
+    "Transaction Date": new Date("2024-08-02"),
+    "Name": "Anita",
+    "Transaction Details": {
+      "Item Id": "I002",
+      "Item Name": "Smartphone",
+      "Quantity": 2,
+      "Price": 30000
+    },
+    "Payment": {
+      "Type of Payment": "Debit",
+      "Total amount paid": 60000,
+      "Payment Successful": true
+    },
+    "Remark": ""
+  },
+  {
+    "Transaction Id": 1003,
+    "Transaction Date": new Date("2024-08-03"),
+    "Name": "Suresh",
+    "Transaction Details": {
+      "Item Id": "I003",
+      "Item Name": "Headphones",
+      "Quantity": 5,
+      "Price": 5000
+    },
+    "Payment": {
+      "Type of Payment": "Cash",
+      "Total amount paid": 25000,
+      "Payment Successful": true
+    },
+    "Remark": "Discount applied"
+  },
+  {
+    "Transaction Id": 1004,
+    "Transaction Date": new Date("2024-08-04"),
+    "Name": "Meena",
+    "Transaction Details": {
+      "Item Id": "I004",
+      "Item Name": "Keyboard",
+      "Quantity": 3,
+      "Price": 1500
+    },
+    "Payment": {
+      "Type of Payment": "Credit",
+      "Total amount paid": 4500,
+      "Payment Successful": true
+    },
+    "Remark": "For office use"
+  },
+  {
+    "Transaction Id": 1005,
+    "Transaction Date": new Date("2024-08-05"),
+    "Name": "Arun",
+    "Transaction Details": {
+      "Item Id": "I005",
+      "Item Name": "Mouse",
+      "Quantity": 4,
+      "Price": 800
+    },
+    "Payment": {
+      "Type of Payment": "Debit",
+      "Total amount paid": 3200,
+      "Payment Successful": false
+    },
+    "Remark": "Pending payment"
+  },
+  {
+    "Transaction Id": 1006,
+    "Transaction Date": new Date("2024-08-06"),
+    "Name": "Pooja",
+    "Transaction Details": {
+      "Item Id": "I006",
+      "Item Name": "Monitor",
+      "Quantity": 1,
+      "Price": 20000
+    },
+    "Payment": {
+      "Type of Payment": "Credit",
+      "Total amount paid": 20000,
+      "Payment Successful": true
+    },
+    "Remark": ""
+  },
+  {
+    "Transaction Id": 1007,
+    "Transaction Date": new Date("2024-08-07"),
+    "Name": "Ravi",
+    "Transaction Details": {
+      "Item Id": "I007",
+      "Item Name": "Printer",
+      "Quantity": 1,
+      "Price": 12000
+    },
+    "Payment": {
+      "Type of Payment": "Cash",
+      "Total amount paid": 12000,
+      "Payment Successful": true
+    },
+    "Remark": "Replacement for old printer"
+  },
+  {
+    "Transaction Id": 1008,
+    "Transaction Date": new Date("2024-08-08"),
+    "Name": "Sita",
+    "Transaction Details": {
+      "Item Id": "I008",
+      "Item Name": "Webcam",
+      "Quantity": 2,
+      "Price": 3000
+    },
+    "Payment": {
+      "Type of Payment": "Debit",
+      "Total amount paid": 6000,
+      "Payment Successful": true
+    },
+    "Remark": "For video conferencing"
+  },
+  {
+    "Transaction Id": 1009,
+    "Transaction Date": new Date("2024-08-09"),
+    "Name": "Deepak",
+    "Transaction Details": {
+      "Item Id": "I009",
+      "Item Name": "USB Drive",
+      "Quantity": 10,
+      "Price": 1000
+    },
+    "Payment": {
+      "Type of Payment": "Credit",
+      "Total amount paid": 10000,
+      "Payment Successful": true
+    },
+    "Remark": ""
+  },
+  {
+    "Transaction Id": 1010,
+    "Transaction Date": new Date("2024-08-10"),
+    "Name": "Nisha",
+    "Transaction Details": {
+      "Item Id": "I010",
+      "Item Name": "Router",
+      "Quantity": 1,
+      "Price": 5000
+    },
+    "Payment": {
+      "Type of Payment": "Cash",
+      "Total amount paid": 5000,
+      "Payment Successful": true
+    },
+    "Remark": "New office router"
+  }
+]);
+-----------------------------------------------------------------------
+
+3. Display all the documents of both the collections in a formatted manner.
+-----------------------------------------------------------------------
+db.Employee.find().pretty();
+db.Transaction.find().pretty();
+-----------------------------------------------------------------------
+
+4. Update salary of all employees by giving an increment of Rs. 4000.
+-----------------------------------------------------------------------
+first display the id, name and salary
+
+db.Employee.find(
+  {},
+  {
+    "Employee ID": 1,
+    "First Name": 1,
+    "Salary": 1,
+    "_id": 0
+  }
+);
+------------------------
+update the salary
+
+db.Employee.updateMany(
+  {},
+  { $inc: { "Salary": 4000 } }
+);
+-----------------------------------------------------------------------
+
+5. Update the remark for transaction id 201.
+-----------------------------------------------------------------------
+use Company; 
+
+check previous remark
+ db.Transaction.findOne(
+  { "Transaction Id": 1010 },
+  { "Remark": 1, "_id": 0 }
+);
+
+------------------------------
+db.Transaction.updateOne(
+  { "Transaction ID": 1010 },   
+  { $set: { "Remark": "Updated remark for transaction ID 1010" } }
+);
+-----------------------------------------------------------------------
+
+6. Update designation of an employee named "Ravi” from supervisor to
+manager.
+-----------------------------------------------------------------------
+db.Employee.updateOne(
+  { "First Name": "Ravi","Last Name": "Mehta","Designation": "Product Manager" },  
+  { $set: { "Designation": "Manager" } } 
+);
+-----------------------------------------------------------------------
+
+7. Update designation of an employee having Employee Id as _____.
+-----------------------------------------------------------------------
+db.Employee.find( {}, { "Employee ID":1, "First Name":1, "Designation":1, "_id":0 } );
+----------------------------
+db.Employee.updateOne(
+  { "Employee ID": 104 },
+  { $set: { "Designation": "Senior Manager" } } 
+);
+-----------------------------------------------------------------------
+
+8. Change the address of an employee having Employee Id as _____.
+-----------------------------------------------------------------------
+db.Employee.updateOne(
+  { "Employee ID": 103 },
+  { 
+    $set: { 
+      "Address.House No": "45B",
+      "Address.Street": "New Street",
+      "Address.City": "Mumbai",
+      "Address.State": "Maharashtra",
+      "Address.Country": "India",
+      "Address.Pin-code": "400001"
+    }
+  }
+);
+-----------------------------------------------------------------------
+
+9. Delete transaction made by “_____” employee on the given date.
+-----------------------------------------------------------------------
+db.Transaction.find({
+  "Name": "Pooja",
+  "Transaction Date": new Date("2024-08-15")
+});
+
+
+db.Transaction.deleteOne({
+  "Name": "Pooja",
+  "Transaction Date": new Date("2024-08-15")
+});
+-----------------------------------------------------------------------
+
+10. Delete all the employees whose first name starts with ‘K’.
+-----------------------------------------------------------------------
+db.Employee.deleteMany({
+  "First Name": /^K/
+});
+-----------------------------------------------------------------------

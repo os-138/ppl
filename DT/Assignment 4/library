@@ -1,0 +1,65 @@
+
+CREATE (author1:Author {name: 'John Le Carre', born: date('1932-10-19')});
+CREATE (book1:Book {title: 'tinker,tailor,soldier spy', published: 1974});
+CREATE (author2:Author {name: 'Graham Greene', born: date('1904-10-2'), died: date('1991-4-2')});
+CREATE (book2:Book {title: 'Our man in havana', published: 1950});
+// Create "The Quiet American" book
+CREATE (book3:Book {title: 'The Quiet American', published: 1955});
+
+// Create "The Power and the Glory" book
+CREATE (book4:Book {title: 'The Power and the Glory', published: 1940});
+
+
+
+CREATE (reader1:Reader {name: 'Alan'});
+CREATE (readerAuthor:Author:Reader {name: 'lan'});
+CREATE (joshi:Reader {name: 'Mr. Joshi'});
+-----------------------------------------------------------------------------------------------------
+
+Match (author1:Author {name: 'John Le Carre'}), (book1:Book {title: 'tinker,tailor,soldier spy'})
+CREATE (author1)-[rel6:WROTE]->(book1)
+
+MATCH (author2:Author {name: 'Graham Greene'}), (book2:Book {title: 'Our man in havana'})
+CREATE (author2)-[rel7:WROTE]->(book2)
+
+MATCH (book1:Book {title: 'tinker,tailor,soldier spy'}),(reader1:Reader {name: 'Alan'})
+CREATE (reader1)-[rel8:RECOMMENDED{date: date('2011-7-5')}]->(book1)
+
+MATCH (book2:Book {title: 'Our man in havana'}), (readerAuthor:Author:Reader {name: 'lan'})
+CREATE (readerAuthor)-[rel9:RECOMMENDED{date:date('2011-2-3')}]->(book2)
+
+MATCH (book1:Book {title: 'tinker,tailor,soldier spy', published: 1974}), (readerAuthor:Author:Reader {name: 'lan'})
+CREATE (readerAuthor)-[rel0:RECOMMENDED{date: date('2011-9-9')}]->(book1)
+
+// Create Publishers
+CREATE (publisher1:Publisher {name: 'Penguin Books', city: 'Pune', founded: 1935});
+CREATE (publisher2:Publisher {name: 'HarperCollins', city: 'New York', founded: 1989});
+CREATE (publisher3:Publisher {name: 'Rupa Publications', city: 'Pune', founded: 1932});
+
+// Link Publishers to Books
+MATCH (book1:Book {title: 'tinker,tailor,soldier spy'}), (publisher1:Publisher {name: 'Penguin Books'})
+CREATE (publisher1)-[r:Published_By]->(book1);
+
+MATCH (book2:Book {title: 'Our man in havana'}), (publisher2:Publisher {name: 'HarperCollins'})
+CREATE (publisher2)-[r:Published_By]->(book2);
+
+// Create Issued Relationships
+MATCH (book1:Book {title: 'tinker,tailor,soldier spy'}), (reader1:Reader {name: 'Alan'})
+CREATE (reader1)-[rel1:ISSUED {date: date('2015-01-15')}]->(book1);
+
+MATCH (book2:Book {title: 'Our man in havana'}), (readerAuthor:Author:Reader {name: 'lan'})
+CREATE (readerAuthor)-[rel2:ISSUED {date: date('2016-03-20')}]->(book2);
+
+
+// Create Read Relationships
+MATCH (book1:Book {title: 'tinker,tailor,soldier spy'}), (reader1:Reader {name: 'Alan'})
+CREATE (reader1)-[rel3:READ {date: date('2011-07-05')}]->(book1);
+
+MATCH (book2:Book {title: 'Our man in havana'}), (readerAuthor:Author:Reader {name: 'lan'})
+CREATE (readerAuthor)-[rel4:READ {date: date('2012-02-10')}]->(book2);
+
+MATCH (joshi:Reader {name: 'Mr. Joshi'}), (book3:Book {title: 'The Quiet American'})
+CREATE (joshi)-[rel1:ISSUED {date: date('2024-10-03')}]->(book3);
+
+MATCH (joshi:Reader {name: 'Mr. Joshi'}), (book4:Book {title: 'The Power and the Glory'})
+CREATE (joshi)-[rel2:ISSUED {date: date('2024-10-03')}]->(book4);

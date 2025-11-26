@@ -1,0 +1,68 @@
+CREATE (:Employee {employeeID: 1, name: 'Alice', position: 'Developer', hireDate: '2020-01-15'}); 
+CREATE (:Employee {employeeID: 2, name: 'Bob', position: 'Designer', hireDate: '2019-03-10'}); 
+CREATE (:Employee {employeeID: 3, name: 'Charlie', position: 'Project Manager', hireDate: '2018-07-20'}); 
+
+CREATE (:Department {departmentID: 1, name: 'Engineering'}); 
+CREATE (:Department {departmentID: 2, name: 'Design'}); 
+CREATE (:Department {departmentID: 3, name: 'Management'});  
+
+
+CREATE (:Skillset {skillID: 1, skillName: 'Java'}); 
+CREATE (:Skillset {skillID: 2, skillName: 'JavaScript'}); 
+CREATE (:Skillset {skillID: 3, skillName: 'UI/UX Design'}); 
+CREATE (:Skillset {skillID: 4, skillName: 'Project Management'});
+
+CREATE (:Projects {projectID: 1, title: 'Project Alpha', budget: 100000}); 
+CREATE (:Projects {projectID: 2, title: 'Project Beta', budget: 150000});
+CREATE (:Projects {projectID: 3, title: 'Project Gamma', budget: 90000});
+-------------------------------------------------------------------------------------
+// Relationships
+
+//Works_in : employee works in a department
+
+MATCH (e:Employee {name: 'Alice'}), (d:Department {name: 'Engineering'}) 
+CREATE (e)-[:WORKS_IN]->(d); 
+MATCH (e:Employee {name: 'Bob'}), (d:Department {name: 'Design'}) 
+CREATE (e)-[:WORKS_IN]->(d); 
+MATCH (e:Employee {name: 'Charlie'}), (d:Department {name: 'Management'}) 
+CREATE (e)-[:WORKS_IN]->(d); 
+
+--------------------------------------------------------------------------------------
+//Has_acquired : employee has acquired a skill
+
+MATCH (e:Employee {name: 'Alice'}), (s:Skillset {skillName: 'Java'}) 
+CREATE (e)-[:HAS_ACQUIRED]->(s); 
+MATCH (e:Employee {name: 'Alice'}), (s:Skillset {skillName: 'JavaScript'}) 
+CREATE (e)-[:HAS_ACQUIRED]->(s); 
+MATCH (e:Employee {name: 'Bob'}), (s:Skillset {skillName: 'UI/UX Design'}) 
+CREATE (e)-[:HAS_ACQUIRED]->(s); 
+MATCH (e:Employee {name: 'Charlie'}), (s:Skillset {skillName: 'Project Management'}) 
+CREATE (e)-[:HAS_ACQUIRED]->(s); 
+
+---------------------------------------------------------------------------------------
+//Assigned_to : employee assigned to a project
+
+MATCH (e:Employee {name: 'Alice'}), (p:Projects {title: 'Project Alpha'}) 
+CREATE (e)-[:ASSIGNED_TO]->(p); 
+MATCH (e:Employee {name: 'Charlie'}), (p:Projects {title: 'Project Beta'}) 
+CREATE (e)-[:ASSIGNED_TO]->(p); 
+MATCH (e:Employee {name: 'Bob'}), (p:Projects {title: 'Project Gamma'}) 
+CREATE (e)-[:ASSIGNED_TO]->(p); 
+
+---------------------------------------------------------------------------------------
+//Controlled_by : A project is controlled by a department
+
+MATCH (p:Projects {title: 'Project Alpha'}), (d:Department {name: 'Engineering'}) 
+CREATE (p)-[:CONTROLLED_BY]->(d); 
+MATCH (p:Projects {title: 'Project Beta'}), (d:Department {name: 'Management'}) 
+CREATE (p)-[:CONTROLLED_BY]->(d);
+MATCH (p:Projects {title: 'Project Gamma'}), (d:Department {name: 'Design'}) 
+CREATE (p)-[:CONTROLLED_BY]->(d);
+---------------------------------------------------------------------------------------
+//Project_manager : Employee is a project_manager of a Project
+
+MATCH (e:Employee {name: 'Charlie'}), (p:Projects {title: 'Project Beta'}) 
+CREATE (e)-[:PROJECT_MANAGER]->(p);
+MATCH (e:Employee {name: 'Bob'}), (p:Projects {title: 'Project Gamma'}) 
+CREATE (e)-[:PROJECT_MANAGER]->(p);
+

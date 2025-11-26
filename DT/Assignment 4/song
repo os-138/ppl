@@ -1,0 +1,67 @@
+CREATE (:Artist {artistID: 1, name: 'Artist A', genre: 'Pop', debutYear: 2010, country: 'USA'}); 
+CREATE (:Artist {artistID: 2, name: 'Artist B', genre: 'Rock', debutYear: 2015, country: 'UK'}); 
+
+
+CREATE (:Song {songID: 101, title: 'Hit Song', duration: '3:45', releaseDate: '2021-06-01', album: 'Debut Album', genre: 'Pop'}); 
+CREATE (:Song {songID: 102, title: 'Another Hit', duration: '4:05', releaseDate: '2022-01-15', album: 'Second Album', genre: 'Pop'});  
+
+
+CREATE (:SongAuthor {authorID: 201, name: 'Author A', birthDate: '1985-05-10', nationality: 'USA'}); 
+CREATE (:SongAuthor {authorID: 202, name: 'Author B', birthDate: '1990-08-20', nationality: 'UK'}); 
+
+
+CREATE (:RecordingCompany {companyID: 301, name: 'Music Co.', foundedYear: 2000, country: 'USA'}); 
+CREATE (:RecordingCompany {companyID: 302, name: 'Rock Records', foundedYear: 2010, country: 'UK'}); 
+
+
+CREATE (:RecordingStudio {studioID: 401, name: 'Studio One', location: 'Los Angeles', capacity: 10, equipment: 'Pro Tools, SSL Console'}); 
+CREATE (:RecordingStudio {studioID: 402, name: 'Studio Two', location: 'New York', capacity: 12, equipment: 'Neve Console'}); 
+
+
+//Artist → [Performs] → Song →[Written by] → Song_author.
+
+MATCH (a:Artist {name: 'Artist A'}), (s:Song {title: 'Hit Song'}) 
+CREATE (a)-[:PERFORMS]->(s); 
+MATCH (a:Artist {name: 'Artist B'}), (s:Song {title: 'Another Hit'}) 
+CREATE (a)-[:PERFORMS]->(s);
+
+MATCH (s:Song {title: 'Hit Song'}), (author:SongAuthor {name: 'Author A'}) 
+CREATE (s)-[:WRITTEN_BY]->(author); 
+MATCH (s:Song {title: 'Another Hit'}), (author:SongAuthor {name: 'Author B'}) 
+CREATE (s)-[:WRITTEN_BY]->(author);
+
+// Song → [Recorded in ] → Recording Studio →[managed by] →Recording Company
+
+MATCH (s:Song {title: 'Hit Song'}), (studio:RecordingStudio {name: 'Studio One'}) 
+CREATE (s)-[:RECORDED_IN]->(studio); 
+MATCH (s:Song {title: 'Another Hit'}), (studio:RecordingStudio {name: 'Studio Two'}) 
+CREATE (s)-[:RECORDED_IN]->(studio);
+
+MATCH (studio:RecordingStudio {name: 'Studio One'}), (company:RecordingCompany {name: 'Music Co.'}) 
+CREATE (studio)-[:MANAGED_BY]->(company); 
+MATCH (studio:RecordingStudio {name: 'Studio Two'}), (company:RecordingCompany {name: 'Rock Records'}) 
+CREATE (studio)-[:MANAGED_BY]->(company);
+
+//Recording Company → [Finances] → Song
+
+MATCH (company:RecordingCompany {name: 'Music Co.'}), (s:Song {title: 'Hit Song'}) 
+CREATE (company)-[:FINANCES {advanceAmount: 100000, royalties: 15, contractDuration: 5}]->(s); 
+MATCH (company:RecordingCompany {name: 'Rock Records'}), (s:Song {title: 'Another Hit'}) 
+CREATE (company)-[:FINANCES {advanceAmount: 75000, royalties: 10, contractDuration: 3}]->(s);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

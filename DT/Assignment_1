@@ -1,0 +1,468 @@
+Insert at least 10 documents in the collection Film –
+
+a. Insert at least one document with film belonging to two genres.
+-----------------------------------------------------------------------
+db.Film.insertOne({
+  "Film Id": 1,
+  "Title": "Jab We Met",
+  "Year of release": 2007,
+  "Genre": ["Romantic", "Comedy"], 
+  "Actors": [
+    {"First name": "Kareena", "Last name": "Kapoor"},
+    {"First name": "Shahid", "Last name": "Kapoor"}
+  ],
+  "Director": [
+    {"First name": "Imtiaz", "Last name": "Ali"}
+  ],
+  "Release details": [
+    {"Place": "India", "Date": "2007-10-26", "Rating": 7.9}
+  ]
+});
+-----------------------------------------------------------------------
+
+b. Insert at least one document with film that is released at more
+than one place and on two different dates.
+-----------------------------------------------------------------------
+db.Film.insertOne({
+  "Film Id": 2,
+  "Title": "Dil Chahta Hai",
+  "Year of release": 2001,
+  "Genre": ["Drama", "Comedy"],
+  "Actors": [
+    {"First name": "Aamir", "Last name": "Khan"},
+    {"First name": "Saif", "Last name": "Ali Khan"},
+    {"First name": "Akshaye", "Last name": "Khanna"}
+  ],
+  "Director": [
+    {"First name": "Farhan", "Last name": "Akhtar"}
+  ],
+  "Release details": [
+    {"Place": "India", "Date": "2001-07-27", "Rating": 8.0},
+    {"Place": "USA", "Date": "2001-08-15", "Rating": 7.8}
+  ]
+});
+------------------------------------------------------------------------
+
+c. Insert at least three documents with the films released in the
+same year.
+------------------------------------------------------------------------
+db.Film.insertMany([
+  {
+    "Film Id": 3,
+    "Title": "Lagaan",
+    "Year of release": 2001,
+    "Genre": ["Drama", "Historical"],
+    "Actors": [
+      {"First name": "Aamir", "Last name": "Khan"},
+      {"First name": "Gracy", "Last name": "Singh"}
+    ],
+    "Director": [
+      {"First name": "Ashutosh", "Last name": "Gowariker"}
+    ],
+    "Release details": [
+      {"Place": "India", "Date": "2001-06-15", "Rating": 8.1}
+    ]
+  },
+  {
+    "Film Id": 4,
+    "Title": "Kabhi Khushi Kabhie Gham",
+    "Year of release": 2001,
+    "Genre": ["Drama", "Family"],
+    "Actors": [
+      {"First name": "Shah Rukh", "Last name": "Khan"},
+      {"First name": "Kajol", "Last name": "Devgn"}
+    ],
+    "Director": [
+      {"First name": "Karan", "Last name": "Johar"}
+    ],
+    "Release details": [
+      {"Place": "India", "Date": "2001-12-14", "Rating": 7.4}
+    ]
+  },
+  {
+    "Film Id": 5,
+    "Title": "Gadar: Ek Prem Katha",
+    "Year of release": 2001,
+    "Genre": ["Action", "Drama"],
+    "Actors": [
+      {"First name": "Sunny", "Last name": "Deol"},
+      {"First name": "Amisha", "Last name": "Patel"}
+    ],
+    "Director": [
+      {"First name": "Anil", "Last name": "Sharma"}
+    ],
+    "Release details": [
+      {"Place": "India", "Date": "2001-06-15", "Rating": 7.9}
+    ]
+  }
+]);
+------------------------------------------------------------------------
+
+d. Insert at least two documents with the films directed by one
+director.
+------------------------------------------------------------------------
+db.Film.insertMany([
+  {
+    "Film Id": 6,
+    "Title": "3 Idiots",
+    "Year of release": 2009,
+    "Genre": ["Comedy", "Drama"],
+    "Actors": [
+      {"First name": "Aamir", "Last name": "Khan"},
+      {"First name": "Kareena", "Last name": "Kapoor"}
+    ],
+    "Director": [
+      {"First name": "Rajkumar", "Last name": "Hirani"}
+    ],
+    "Release details": [
+      {"Place": "India", "Date": "2009-12-25", "Rating": 8.4}
+    ]
+  },
+  {
+    "Film Id": 7,
+    "Title": "Munna Bhai MBBS",
+    "Year of release": 2003,
+    "Genre": ["Comedy", "Drama"],
+    "Actors": [
+      {"First name": "Sanjay", "Last name": "Dutt"},
+      {"First name": "Arshad", "Last name": "Warsi"}
+    ],
+    "Director": [
+      {"First name": "Rajkumar", "Last name": "Hirani"}
+    ],
+    "Release details": [
+      {"Place": "India", "Date": "2003-11-19", "Rating": 8.1}
+    ]
+  }
+]);
+------------------------------------------------------------------------
+
+e. Insert at least two documents with films those are acted by a pair
+‘Madhuri Dixit’ and ‘Shahrukh Khan’.
+------------------------------------------------------------------------
+db.Film.insertMany([
+  {
+    "Film Id": 8,
+    "Title": "Dil To Pagal Hai",
+    "Year of release": 1997,
+    "Genre": ["Romantic", "Drama"],
+    "Actors": [
+      {"First name": "Madhuri", "Last name": "Dixit"},
+      {"First name": "Shah Rukh", "Last name": "Khan"}
+    ],
+    "Director": [
+      {"First name": "Yash", "Last name": "Chopra"}
+    ],
+    "Release details": [
+      {"Place": "India", "Date": "1997-10-31", "Rating": 7.9}
+    ]
+  },
+  {
+    "Film Id": 9,
+    "Title": "Devdas",
+    "Year of release": 2002,
+    "Genre": ["Drama", "Romantic"],
+    "Actors": [
+      {"First name": "Madhuri", "Last name": "Dixit"},
+      {"First name": "Shah Rukh", "Last name": "Khan"}
+    ],
+    "Director": [
+      {"First name": "Sanjay", "Last name": "Leela Bhansali"}
+    ],
+    "Release details": [
+      {"Place": "India", "Date": "2002-07-12", "Rating": 7.5}
+    ]
+  }
+]);
+------------------------------------------------------------------------
+
+2. Insert at least 10 documents in the collection Actor.
+Make sure, you are inserting the names of actors who have acted in
+films, given in the ‘Film’ collection.
+-----------------------------------------------------------------------
+db.Actor.insertMany([
+  {
+    "Actor Id": 1,
+    "First name": "Shah Rukh",
+    "Last name": "Khan",
+    "Address": {
+      "Street": "Bollywood House, 15th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400050"
+    },
+    "Contact Details": {
+      "Email Id": "srkhan@example.com",
+      "Phone No": "+91-9820464856"
+    },
+    "Age": 58
+  },
+  {
+    "Actor Id": 2,
+    "First name": "Kareena",
+    "Last name": "Kapoor",
+    "Address": {
+      "Street": "Bandra West, 24th Road",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400050"
+    },
+    "Contact Details": {
+      "Email Id": "kareena.kapoor@example.com",
+      "Phone No": "+91-9820464857"
+    },
+    "Age": 43
+  },
+  {
+    "Actor Id": 3,
+    "First name": "Aamir",
+    "last name": "Khan",
+    "Address": {
+      "Street": "Pali Hill, 102",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400050"
+    },
+    "Contact Details": {
+      "Email Id": "aamir.khan@example.com",
+      "Phone No": "+91-9820464858"
+    },
+    "Age": 59
+  },
+  {
+    "Actor Id": 4,
+    "First name": "Katrina",
+    "Last name": "Kaif",
+    "Address": {
+      "Street": "Juhu, 12th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400049"
+    },
+    "Contact Details": {
+      "Email Id": "katrina.kaif@example.com",
+      "Phone No": "+91-9820464859"
+    },
+    "Age": 41
+  },
+  {
+    "Actor Id": 5,
+    "First name": "Farhan",
+    "last name": "Akhtar",
+    "Address": {
+      "Street": "Versova, 9th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400061"
+    },
+    "Contact Details": {
+      "Email Id": "farhan.akhtar@example.com",
+      "Phone No": "+91-9820464860"
+    },
+    "Age": 50
+  },
+  {
+    "Actor Id": 6,
+    "First name": "Madhuri",
+    "Last name": "Dixit",
+    "Address": {
+      "Street": "Andheri West, 4th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400058"
+    },
+    "Contact Details": {
+      "Email Id": "madhuri.dixit@example.com",
+      "Phone No": "+91-9820464861"
+    },
+    "Age": 56
+  },
+  {
+    "Actor Id": 7,
+    "First name": "Sanjay",
+    "last name": "Dutt",
+    "Address": {
+      "Street": "Bandra East, 10th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400051"
+    },
+    "Contact Details": {
+      "Email Id": "sanjay.dutt@example.com",
+      "Phone No": "+91-9820464862"
+    },
+    "Age": 64
+  },
+  {
+    "Actor Id": 8,
+    "First name": "Hrithik",
+    "last name": "Roshan",
+    "Address": {
+      "Street": "Oberoi Sky Heights, 15th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400063"
+    },
+    "Contact Details": {
+      "Email Id": "hrithik.roshan@example.com",
+      "Phone No": "+91-9820464863"
+    },
+    "Age": 50
+  },
+  {
+    "Actor Id": 9,
+    "First name": "Akshay",
+    "Last name": "Kumar",
+    "Address": {
+      "Street": "Lokhandwala Complex, 8th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400053"
+    },
+    "Contact Details": {
+      "Email Id": "akshay.kumar@example.com",
+      "Phone No": "+91-9820464864"
+    },
+    "Age": 56
+  },
+  {
+    "Actor Id": 10,
+    "First name": "Deepika",
+    "Last name": "Padukone",
+    "Address": {
+      "Street": "Prabhadevi, 14th Floor",
+      "City": "Mumbai",
+      "State": "Maharashtra",
+      "Country": "India",
+      "Pin-code": "400025"
+    },
+    "Contact Details": {
+      "Email Id": "deepika.padukone@example.com",
+      "Phone No": "+91-9820464865"
+    },
+    "Age": 38
+  }
+]);
+-----------------------------------------------------------------------
+
+3. Display all the documents inserted in both the collections.
+-----------------------------------------------------------------------
+db.Film.find().pretty();
+db.Actor.find().pretty();
+-----------------------------------------------------------------------
+
+4. Add a value to the rating of the film whose title starts with ‘T’.
+-----------------------------------------------------------------------
+db.Film.updateMany(
+  { "Title": { $regex: "^T" } },  // Title starts with 'T'
+  { $set: { "Release details.$[].Rating": 8.5 } }  // Update rating to 8.5
+);
+
+-----------------------------------------------------------------------
+5. Add an actor named "_____________" in the ‘Actor’ collection.
+Also add the details of the film in ‘Film’ collection in which this actor
+has acted in.
+-----------------------------------------------------------------------
+db.Actor.insertOne({
+  "Actor Id": 11,
+  "First name": "Rajkumar",
+  "Last name": "Rao",
+  "Address": {
+    "Street": "Navi Mumbai, Sector 15",
+    "City": "Mumbai",
+    "State": "Maharashtra",
+    "Country": "India",
+    "Pin-code": "400706"
+  },
+  "Contact Details": {
+    "Email Id": "raajkumarrao@example.com",
+    "Phone No": "+91-9820464866"
+  },
+  "Age": 40
+});
+
+
+db.Film.insertOne({
+  "Film Id": 13,
+  "Title": "Stree",
+  "Year of release": 2018,
+  "Genre": ["Horror", "Comedy"],
+  "Actors": [
+    {"First name": "Rajkumar", "Last name": "Rao"},
+    {"First name": "Shraddha", "Last name": "Kapoor"}
+  ],
+  "Director": [
+    {"First name": "Amar", "Last name": "Kaushik"}
+  ],
+  "Release details": [
+    {"Place": "India", "Date": "2018-08-31", "Rating": 7.5}
+  ]
+});
+------------------------------------------------------------------------
+
+6. Delete the film "______________".
+------------------------------------------------------------------------
+db.Film.deleteOne({ "Title": "Munna Bhai MBBS" });
+------------------------------------------------------------------------
+
+7. Delete an actor named "_________".
+------------------------------------------------------------------------
+db.Actor.deleteOne({ "First name": "Katrina","Last name": "Kaif"});
+------------------------------------------------------------------------
+
+8. Delete all actors from an ‘Actor’ collection who have age greater than
+“_____”
+------------------------------------------------------------------------
+db.Actor.deleteMany({ "Age": { $gt: 55 } });  
+------------------------------------------------------------------------
+
+9. Update the actor’s address where Actor Id is “ ______”.
+------------------------------------------------------------------------
+db.Actor.updateOne(
+  { "Actor Id": 2 },
+  {
+    $set: {
+      "Address": {
+        "Street": "New Street Address",
+        "City": "New City",
+        "State": "New State",
+        "Country": "India",
+        "Pin-code": "New Pin-code"
+      }
+    }
+  }
+);
+------------------------------------------------------------------------
+
+10. Update the genre of the film directed by “___________”.
+-------------------------------------------------------------------------
+db.Film.updateMany(
+  { "Director.First name": "Amar", "Director.Last name": "Kaushik" },
+  { $set: { "Genre": ["New Genre 1", "New Genre 2"] } }  
+);
+------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

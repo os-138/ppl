@@ -1,0 +1,49 @@
+CREATE (:Actor {actorID: 1, name: 'Actor A', birthDate: '1980-05-15', nationality: 'USA'}); 
+CREATE (:Actor {actorID: 2, name: 'Actor B', birthDate: '1995-08-22', nationality: 'UK'}); 
+CREATE (:Actor {actorID: 3, name: 'Actor C', birthDate: '1975-11-30', nationality: 'Canada'}); 
+
+CREATE (:Movie {movieID: 101, title: 'Epic Adventure', releaseYear: 2022, genre: 'Action', duration: 120}); 
+CREATE (:Movie {movieID: 102, title: 'Romantic Journey', releaseYear: 2023, genre: 'Romance', duration: 90}); 
+CREATE (:Movie {movieID: 103, title: 'Mystery Unfolded', releaseYear: 2021, genre: 'Thriller', duration: 100});
+
+CREATE (:Role {roleID: 1, name: 'Lead Actor'}); 
+CREATE (:Role {roleID: 2, name: 'Supporting Actor'}); 
+CREATE (:Role {roleID: 3, name: 'Director'}); 
+CREATE (:Role {roleID: 4, name: 'Producer'}); 
+CREATE (:Role {roleID: 5, name: 'Financier'});
+
+CREATE (:Producer {producerID: 201, name: 'Producer A', experience: '15 years', nationality: 'USA'}); 
+CREATE (:Producer {producerID: 202, name: 'Producer B', experience: '10 years', nationality: 'UK'});
+
+CREATE (:Financier {financierID: 301, name: 'Financier A', budget: 500000}); 
+CREATE (:Financier {financierID: 302, name: 'Financier B', budget: 300000}); 
+
+CREATE (:Director {directorID: 401, name: 'Director A', experience: '20 years', nationality: 'USA'}); 
+CREATE (:Director {directorID: 402, name: 'Director B', experience: '5 years', nationality: 'UK'});
+
+--------------------------------------------------------------------------------
+MATCH (m:Movie {title: 'Epic Adventure'}),(a1:Actor {name: 'Actor A'})
+CREATE (m)-[:HAS_LEAD_ACTOR]->(a1);
+
+MATCH (m:Movie {title: 'Epic Adventure'}),(a2:Actor {name: 'Actor B'})
+CREATE (m)-[:HAS_SUPPORTING_ACTOR]->(a2);
+
+MATCH (m:Movie {title: 'Epic Adventure'}),(p:Producer {name: 'Producer A'})
+CREATE (m)-[:PRODUCED_BY]->(p);
+
+MATCH (m:Movie {title: 'Epic Adventure'}),(d:Director {name: 'Director A'}) 
+CREATE (m)-[:DIRECTED_BY]->(d);
+
+MATCH (m:Movie {title: 'Epic Adventure'}),(f:Financier {name: 'Financier A'}) 
+CREATE (m)-[:FINANCED_BY {amount: 200000}]->(f);
+
+-------------------------------------------------------------------------------
+
+MATCH (m:Movie {title: 'Mystery Unfolded'}), (a1:Actor {name: 'Actor A'}), (a2:Actor {name: 'Actor B'}), (p:Producer {name: 'Producer B'}), (d:Director {name: 'Director B'}), (f:Financier {name: 'Financier B'}) 
+
+CREATE (m)-[:HAS_LEAD_ACTOR {role: 'Lead Actor'}]->(a1), (m)-[:HAS_SUPPORTING_ACTOR {role: 'Supporting Actor'}]->(a2), (m)-[:PRODUCED_BY {role: 'Producer'}]->(p), (m)-[:DIRECTED_BY {role: 'Director'}]->(d), (m)-[:FINANCED_BY {role: 'Financier', amount: 200000}]->(f); 
+
+
+
+
+

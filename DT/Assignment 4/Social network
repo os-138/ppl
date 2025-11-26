@@ -1,0 +1,50 @@
+CREATE (:Person {name: 'Alice', age: 30, location: 'New York'}); 
+CREATE (:Person {name: 'Bob', age: 25, location: 'San Francisco'}); 
+CREATE (:Person {name: 'Charlie', age: 35, location: 'Los Angeles'}); 
+
+CREATE (:Affiliations {name: 'University A'}); 
+CREATE (:Affiliations {name: 'Company B'});
+
+CREATE (:Groups {name: 'Sports Club'}); 
+CREATE (:Groups {name: 'Book Club'});
+
+CREATE (:Story {title: 'My Trip to Europe', content: 'I visited several countries in Europe...'}); 
+CREATE (:Story {title: 'Cooking Lessons', content: 'I learned how to cook Italian food...'}); 
+
+CREATE (:Timeline {year: 2024}); 
+
+MATCH (a:Person {name: 'Alice'}), (b:Person {name: 'Bob'}) 
+CREATE (a)-[:FRIEND_OF]->(b); 
+MATCH (b:Person {name: 'Bob'}), (c:Person {name: 'Charlie'}) 
+CREATE (b)-[:FRIEND_OF]->(c); 
+
+MATCH (a:Person {name: 'Alice'}), (aff:Affiliations {name: 'University A'}) 
+CREATE (a)-[:AFFILIATED_TO]->(aff); 
+MATCH (b:Person {name: 'Bob'}), (aff:Affiliations {name: 'Company B'}) 
+CREATE (b)-[:AFFILIATED_TO]->(aff); 
+
+MATCH (a:Person {name: 'Alice'}), (g:Groups {name: 'Sports Club'}) 
+CREATE (a)-[:BELONGS_TO]->(g); 
+MATCH (b:Person {name: 'Bob'}), (g:Groups {name: 'Book Club'}) 
+CREATE (b)-[:BELONGS_TO]->(g); 
+
+MATCH (a:Person {name: 'Alice'}), (s:Story {title: 'My Trip to Europe'}) 
+CREATE (a)-[:CREATES]->(s); 
+MATCH (b:Person {name: 'Bob'}), (s:Story {title: 'Cooking Lessons'}) 
+CREATE (b)-[:CREATES]->(s); 
+
+MATCH (s:Story {title: 'My Trip to Europe'}), (b:Person {name: 'Bob'}) 
+CREATE (s)-[:REFERS_TO]->(b); 
+MATCH (s:Story {title: 'Cooking Lessons'}), (c:Person {name: 'Charlie'}) 
+CREATE (s)-[:REFERS_TO]->(c); 
+
+MATCH (a:Person {name: 'Alice'}), (t:Timeline {year: 2023}) 
+CREATE (a)-[:CREATES]->(t); 
+MATCH (b:Person {name: 'Bob'}), (t:Timeline {year: 2024}) 
+CREATE (b)-[:CREATES]->(t); 
+
+MATCH (t:Timeline {year: 2023}) 
+CREATE (t)-[:CONTAINS]->(:Message {content: 'Had a great time in Paris!'}); 
+CREATE (t)-[:CONTAINS]->(:Message {content: 'Visited the Eiffel Tower.'}); 
+MATCH (t:Timeline {year: 2024}) 
+CREATE (t)-[:CONTAINS]->(:Message {content: 'Started a new job!'}); 

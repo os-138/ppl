@@ -1,0 +1,128 @@
+Library
+
+
+MATCH (reader:Reader)-[:RECOMMENDED]->(book:Book)
+WHERE book.title IN ["tinker,tailor,soldier spy", "Our man in havana", "The Quiet American"]
+RETURN reader.name;
+
+
+MATCH (reader:Reader)
+WHERE NOT (reader)-[:RECOMMENDED]->()
+RETURN reader.name;
+
+
+MATCH (author:Author)-[:WROTE]->(book:Book)<-[:READ | :ISSUED]-(reader:Reader)
+WITH author, count(reader) AS reader_count
+ORDER BY reader_count DESC
+LIMIT 1
+RETURN author.name;
+
+
+MATCH (reader:Reader {name: "Alan"})-[:RECOMMENDED]->(book:Book)<-[:READ]-(reader2:Reader)
+RETURN book.title;
+
+
+MATCH (reader:Reader {name: "Alan"})-[:RECOMMENDED]->(book:Book)<-[:READ]-(reader2:Reader)
+WITH book, count(reader2) AS reader_count
+ORDER BY reader_count DESC
+LIMIT 1
+RETURN book.title;
+
+
+MATCH (publisher:Publisher)
+WHERE NOT EXISTS ((publisher)-[:Published_By]->(book:Book)<-[:WROTE]-(author:Author)
+WHERE author.city IN ["Pune", "Mumbai"])
+RETURN publisher.name;
+
+
+MATCH (reader:Reader)-[:READ]->(book:Book)
+WITH reader, count(book) AS books_read
+WHERE books_read > 5
+RETURN reader.name;
+-------------------------------------------------------------------------
+Song
+
+MATCH (a:Artist)-[:PERFORMS]->(s)-[:WRITTEN_BY]->(author:SongAuthor {name: 'Author A'})
+WITH a, COUNT(s) AS songs_by_author_A
+WHERE songs_by_author_A = (
+    MATCH (a)-[:PERFORMS]->(s)
+    RETURN COUNT(s)
+)
+RETURN a.name;
+
+
+MATCH (a:Artist)-[:PERFORMS]->(s)-[:RECORDED_IN]->(studio:RecordingStudio {name: 'Studio One'})
+WITH a, COUNT(s) AS songs_recorded_in_studio_one
+RETURN a.name, songs_recorded_in_studio_one
+ORDER BY songs_recorded_in_studio_one DESC
+LIMIT 1;
+
+
+MATCH (company:RecordingCompany {name: 'Music Co.'})-[:FINANCES]->(s)-[:PERFORMS]->(a:Artist {name: 'Artist A'})
+RETURN s.title;
+
+-------------------------------------------------------------------------
+Employee
+
+MATCH (alice:Employee {name: "Alice"})-[:HAS_ACQUIRED]->(s:Skillset)
+MATCH (other:Employee)-[:HAS_ACQUIRED]->(s)
+WHERE other.name <> "Alice"
+RETURN other.name;
+
+
+MATCH (d:Department {name: "Engineering"})-[:CONTROLLED_BY]->(p:Projects)
+MATCH (e:Employee)-[:WORKS_IN]->(d)-[:ASSIGNED_TO]->(p)
+RETURN p.title;
+
+
+MATCH (charlie:Employee {name: "Charlie"})-[:PROJECT_MANAGER]->(p:Projects)
+RETURN p.title;
+
+--------------------------------------------------------------------------------------
+Movie
+
+MATCH (a1:Actor)-[:ACTED_IN]->(m:Movie)<-[:ACTED_IN]-(a2:Actor)
+WHERE a1 <> a2
+WITH a1, a2, COUNT(*) AS pairs
+WHERE pairs > 1
+RETURN a1.name, a2.name;
+
+MATCH (a1:Actor)-[rel1:ACTED_IN]->(m:Movie)<-[rel2:ACTED_IN]-(a2:Actor)
+WHERE a1 <> a2
+RETURN a1.name AS Actor1, rel1.role AS Role1, m.title AS Movie, rel2.role AS Role2, a2.name AS Actor2;
+
+MATCH (r1:Reviewer)-[:FOLLOWS*]->(r2:Reviewer)
+RETURN r1.name, r2.name;
+
+MATCH (m:Movie)<-[:REVIEWED]-(r:Reviewer)
+WITH m, COUNT(r) AS reviews
+RETURN m.title AS Movie, reviews;
+
+--------------------------------------------------------------------------------------
+
+Social Network
+
+MATCH (person:Person)-[:CREATES]->(timeline:Timeline)-[:CONTAINS]->(message:Message)
+WITH person, count(message) AS message_count
+ORDER BY message_count DESC
+LIMIT 1
+RETURN person.name, message_count
+
+MATCH (john:Person {name: "John"})-[:FRIEND_OF]->(tom:Person {name: "Tom"})-[:FRIEND_OF]->(friend:Person)
+RETURN friend.name
+
+MATCH (person:Person)-[:FRIEND_OF]->(friend:Person)
+WITH person, count(friend) AS friend_count
+ORDER BY friend_count DESC
+LIMIT 1
+RETURN person.name, friend_count
+
+MATCH (person:Person)-[:BELONGS_TO]->(group:Groups)
+WITH person, count(group) AS group_count
+WHERE group_count > 3
+RETURN person.name, group_count
+
+--------------------------------------------------------------------------------------
+
+
+

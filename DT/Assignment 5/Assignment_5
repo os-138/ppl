@@ -1,0 +1,114 @@
+Q1.
+
+a) List all people who have issued a book “......”
+
+MATCH (person)-[rel:ISSUED]->(book:Book {title: "tinker,tailor,soldier spy"})
+RETURN person.name;
+
+
+b) Count the number of people who have read “ ....”
+
+MATCH (person)-[rel:READ]->(book:Book {title: "Our man in havana"})
+RETURN count(person);
+
+
+c) Add a property “Number of books issued “ for Mr. Joshi and set its value as the count
+
+CREATE (joshi:Reader {name: 'Mr. Joshi'});
+
+MATCH (joshi:Reader {name: 'Mr. Joshi'})-[rel:ISSUED]->(book:Book)
+WITH joshi, count(rel) AS numBooksIssued
+SET joshi.number_of_books_issued = numBooksIssued
+RETURN joshi.name, joshi.number_of_books_issued;
+
+
+
+d) List the names of publishers from pune city.
+
+MATCH (publisher:Publisher {city: 'Pune'})
+RETURN publisher.name;
+
+-----------------------------------------------------------------------------------------
+2. Song Database:
+
+a) List the names of songs written by “:.....”
+
+MATCH (author:SongAuthor {name: 'Author A'})<-[:WRITTEN_BY]-(song:Song)
+RETURN song.title AS songTitles;
+
+
+b) List the names of record companies who have financed for the song “..”
+
+MATCH (company:RecordingCompany)-[:FINANCES]->(song:Song {title: 'Hit Song'})
+RETURN company.name AS recordingCompanies;
+
+
+c) List the names of artists performing the song “.....”
+
+MATCH (artist:Artist)-[:PERFORMS]->(song:Song {title: 'Another Hit'})
+RETURN artist.name AS performingArtists;
+
+
+d) Name the songs recorded by the studio “ .......”
+
+MATCH (studio:RecordingStudio {name: 'Studio One'})<-[:RECORDED_IN]-(song:Song)
+RETURN song.title AS recordedSongs;
+
+--------------------------------------------------------------------------------------------
+
+Employee
+
+MATCH (e:Employee)-[:WORKS_IN]->(d:Department {name: "Engineering"})
+RETURN e.name;
+
+MATCH (p:Projects)-[:CONTROLLED_BY]->(d:Department {name: "Design"})
+RETURN p.projectID, p.title, p.budget;
+
+MATCH (d:Department)-[:WORKS_IN]->(e:Employee)
+WITH d, COUNT(e) AS employeeCount
+RETURN d.name, employeeCount;
+
+MATCH (e:Employee {name: "Alice"})-[:HAS_ACQUIRED]->(s:Skillset)
+RETURN s.skillName;
+
+-------------------------------------------------------------------------------------------------
+
+Movie
+
+MATCH (a:Actor)-[:ACTED_IN]->(m:Movie {title: "Epic Adventure"})
+RETURN a.name;
+
+MATCH (r1:Reviewer)-[:REVIEWED]->(m:Movie)<-[:REVIEWED]-(r2:Reviewer)
+WHERE r1 <> r2
+RETURN r1, m, r2;
+
+MATCH (m:Movie)<-[:ACTED_IN]-(a1:Actor), (m)<-[:ACTED_IN]-(a2:Actor)
+WHERE a1 <> a2 AND m.releaseYear >= 2010
+RETURN a1.name, a2.name, m.title;
+
+MATCH (m:Movie)<-[:PRODUCED_BY]-(p:Producer {name: "Producer Name"})
+RETURN m.title;
+
+-------------------------------------------------------------------------------------------------
+
+Social Network
+
+MATCH (john:Person {name: "John"})-[:FRIEND_OF]->(friend:Person)
+WITH john, friend
+MATCH (john)-[:CREATES]->(timeline:Timeline), (timeline)-[:CONTAINS]->(message:Message)
+WHERE message.content CONTAINS "met" AND message.content CONTAINS friend.name
+RETURN friend.name, message.timestamp AS met_year
+
+MATCH (john:Person {name: "John"})-[:AFFILIATED_TO]->(affiliation:Affiliations)
+RETURN affiliation.name
+
+MATCH (john:Person {name: "John"})-[:FRIEND_OF]->(friend:Person)
+WHERE john.birthYear = friend.birthYear
+RETURN friend.name
+
+MATCH (john:Person {name: "John"})-[:CREATES]->(timeline:Timeline {year: 2015})-[:CONTAINS]->(message:Message)
+RETURN message.content
+
+--------------------------------------------------------------------------------------------------
+
+
